@@ -33,18 +33,18 @@ lemma section_coeff (P : Forms I K) (e : Multi I) (m : ℕ) :
   unfold sectionAt
   induction P using induction_on generalizing m e with
   | C x =>
-    have h : 0 = e.optionElim m ↔ 0 = e ∧ m = 0 := by
+    have h : e.optionElim m = 0 ↔ e = 0 ∧ m = 0 := by
       constructor
       · intro H
         constructor
         · ext i
           simpa using DFunLike.congr_fun H (some i)
-        · simpa using (DFunLike.congr_fun H none).symm
+        · simpa using DFunLike.congr_fun H none
       · rintro ⟨rfl,rfl⟩
         ext i
         cases i <;> simp
     rw [optionEquivRight_C,coeff_C,coeff_C]
-    by_cases he : 0 = e <;> simp only [h, he, true_and, false_and, ite_true,ite_false,
+    by_cases he : e = 0 <;> simp only [h, he, true_and, false_and, ite_true,ite_false,
       Polynomial.coeff_C,Polynomial.coeff_zero]
   | add P Q hP hQ =>
     simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Polynomial.coeff_add, hP, hQ]
