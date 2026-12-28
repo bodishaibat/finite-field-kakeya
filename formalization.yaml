@@ -1,0 +1,131 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Finite-field Kakeya maximal estimates",
+    "description": "A maximal inequality for all plane directions over finite fields with a uniform bound of 5e throughout the Ellenberg–Oberlin–Tao range. For graph directions the optimal line moment multiplier in dimension d + 1 is (2 − 1/q)^d.",
+    "authors": [
+      "Bodi Shaibat"
+    ],
+    "responsible_maintainers": [
+      "Bodi Shaibat"
+    ],
+    "license": "CC-BY-NC-4.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.CA"
+    ],
+    "msc2020": [
+      "42B25",
+      "05B25"
+    ]
+  },
+  "sources": [
+    {
+      "title": "A uniform Kakeya maximal inequality for planes over finite fields",
+      "authors": [
+        "Bodi Shaibat"
+      ],
+      "type": "preprint",
+      "id": "10.5281/zenodo.25712158",
+      "location": "https://doi.org/10.5281/zenodo.25712158",
+      "relationship": "formalizes",
+      "note": "Theorems 1 and 2, including the expanded endpoint of Theorem 1.",
+      "author_endorsement": "participated"
+    },
+    {
+      "title": "The Kakeya set and maximal conjectures for algebraic varieties over finite fields",
+      "authors": [
+        "Jordan S. Ellenberg",
+        "Richard Oberlin",
+        "Terence Tao"
+      ],
+      "type": "article",
+      "id": "10.1112/S0025579309000400",
+      "location": "https://doi.org/10.1112/S0025579309000400",
+      "relationship": "background",
+      "note": "Conjecture 4.13 gives the finite-field exponent range."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://doi.org/10.5281/zenodo.25712158",
+      "relationship": "adapts",
+      "note": "This repository ports the version 1.0 Lean sources from Kakeya-Lean.zip to the Lean module system and supplies explicit statements for Comparator."
+    }
+  ],
+  "status": {
+    "scope": "The finite exponent theorem and its nth moment endpoint cover 1 ≤ k < n. The separate pointwise input exponent one estimate holds for every rank. The paper handles k = n directly. The sharp moment multiplier concerns graph directions only.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex",
+          "ChatGPT"
+        ],
+        "framework": "OpenAI Codex",
+        "tool_setup": "Codex developed the arguments, wrote the Lean proofs and drafted the manuscript. ChatGPT assisted with review and editing. The port uses Lake and Mathlib.",
+        "cost": {
+          "wall_time": "not tracked",
+          "spend_usd": "not tracked",
+          "hardware": "not tracked"
+        },
+        "prompting_notes": "n/a"
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "Bodi Shaibat directed the research. The proof development and text are primarily AI-generated."
+  },
+  "fidelity": {
+    "divergences": "The formal inequalities use sums over directions with cardinalities on the right. The line theorem uses arbitrary choices of intercept, equivalent to a maximum because the sets are finite. The full-rank identity is treated separately in the paper."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [],
+    "notes": "Source comparison covers the four statements and the port of the proof bodies. See the project documentation for the relation between counting sums and means."
+  },
+  "alignment": {
+    "namespace": "FiniteKakeya",
+    "statements": [
+      {
+        "source": "Section 1, equation (2)",
+        "lean": "FiniteKakeya.planeEndpoint",
+        "module": "Solution",
+        "status": "ported",
+        "note": "The nth moment version of the uniform endpoint."
+      },
+      {
+        "source": "Theorem 1, equation (1)",
+        "lean": "FiniteKakeya.planeRange",
+        "module": "Solution",
+        "status": "ported",
+        "note": "The whole finite output range."
+      },
+      {
+        "source": "Theorem 1, pointwise estimate",
+        "lean": "FiniteKakeya.planeSup",
+        "module": "Solution",
+        "status": "ported",
+        "note": "The counting norm at input exponent one."
+      },
+      {
+        "source": "Theorem 2",
+        "lean": "FiniteKakeya.lineMoment",
+        "module": "Solution",
+        "status": "ported",
+        "note": "Both implications of the sharp line moment estimate on the graph chart."
+      }
+    ]
+  },
+  "acknowledgements": "Lean and Mathlib. Project dependency pins follow the Palomar starter project."
+}
