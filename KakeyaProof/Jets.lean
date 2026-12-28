@@ -44,7 +44,8 @@ lemma section_coeff (P : Forms I K) (e : Multi I) (m : ℕ) :
         ext i
         cases i <;> simp
     rw [optionEquivRight_C,coeff_C,coeff_C]
-    by_cases he : e = 0 <;> simp only [h, he, true_and, false_and, ite_true,ite_false,
+    simp only [h]
+    by_cases he : e = 0 <;> simp only [he, true_and, false_and, ite_true,ite_false,
       Polynomial.coeff_C,Polynomial.coeff_zero]
   | add P Q hP hQ =>
     simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Polynomial.coeff_add, hP, hQ]
